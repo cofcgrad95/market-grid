@@ -1837,7 +1837,8 @@
 
       var last = pts[pts.length - 1].close;
       var first = pts[0].close;
-      var up = last >= first;
+      var base = prev != null ? prev : first;
+      var up = last >= base;
       var color = up ? "#3effc5" : "#ff4d6d";
       ctx.beginPath();
       ctx.moveTo(xOf(pts[0].t), yOf(pts[0].close));
